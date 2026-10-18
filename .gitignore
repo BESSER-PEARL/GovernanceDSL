@@ -19,3 +19,4 @@ grammar/prints_listener_regex.txt
 # local folders
 .pytest_cache/
 .vscode/
+.venv/

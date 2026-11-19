@@ -15,6 +15,7 @@ build
 *.interp
 .vscode/settings.json
 grammar/prints_listener_regex.txt
+*.egg-info/
 
 # local folders
 .pytest_cache/

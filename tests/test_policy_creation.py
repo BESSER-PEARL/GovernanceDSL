@@ -283,6 +283,8 @@ class testPolicyCreation(unittest.TestCase):
             self.assertEqual(agent.name, "mike")
             self.assertEqual(agent.vote_value, 1.0) # This is the default value
             self.assertEqual(agent.confidence, 0.8)
+            self.assertEqual(agent.autonomy_level, 0.9)
+            self.assertEqual(agent.explainability, 1.0)
             self.assertIsNotNone(agent.role_assignement)
             self.assertEqual(agent.role_assignement.name, "mike_maintainer")
             self.assertEqual(agent.role_assignement.role.vote_value, 1.5)
@@ -1305,8 +1307,12 @@ class testPolicyCreation(unittest.TestCase):
             # Phase 3 participants
             self.assertEqual(len(phase_3.participants), 1)
             phase_3_participant = next(iter(phase_3.participants))
-            self.assertIsInstance(phase_3_participant, Individual)
+            self.assertIsInstance(phase_3_participant, Agent)
             self.assertEqual(phase_3_participant.name, "k8s-ci-robot")
+            self.assertEqual(phase_3_participant.vote_value, 1.0)
+            self.assertEqual(phase_3_participant.confidence, 1.0)
+            self.assertEqual(phase_3_participant.autonomy_level, 0.0)
+            self.assertEqual(phase_3_participant.explainability, 0.0)
             
             # Phase 3 conditions (LabelCondition for inclusion and exclusion)
             self.assertEqual(len(phase_3.conditions), 2)

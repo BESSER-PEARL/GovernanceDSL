@@ -32,7 +32,7 @@ MajorityPolicy mergeApproval {
 }
 ```
 
-**Worked decision.** Suppose Alice and Bob are the two eligible maintainers for a sample vote.
+**Example outcome.** Suppose Alice and Bob are the two eligible maintainers for a sample vote.
 Alice approves on day 2 and the decision stays pending. Bob approves on day 3
 and the engine accepts the merge proposal. In this example, voting opens when the
 pull request opens. The engine measures the deadline from the start of voting.
@@ -84,8 +84,12 @@ name and type.
 mergeApproval (MajorityPolicy)
 ```
 
-Browse the [policy cookbook](tests/test_cases/NL_examples/real_world/README.md)
-for the source rule, downloadable policy, and worked decision.
+## Policy cookbook
+
+We provide a [policy cookbook](tests/test_cases/NL_examples/real_world/README.md)
+to showcase how open-source software (OSS) governance policies can be expressed
+in our DSL. Each recipe includes the source rule, a runnable policy file,
+and an example outcome.
 
 ## Contents
 

@@ -22,7 +22,7 @@ merge label checks. `OWNERS` lookup and presubmit jobs are outside the model.
 | Owner approval | The designated approver casts a separate approval. The engine adds `approved`. |
 | Merge | The bot can vote once both labels are present and neither `do-not-merge/hold` nor `needs-rebase` is present. |
 
-## Worked decision
+## Example outcome
 
 Suppose Ravi is the assigned reviewer and Mei is the assigned owner approver.
 The pull request starts with no labels.

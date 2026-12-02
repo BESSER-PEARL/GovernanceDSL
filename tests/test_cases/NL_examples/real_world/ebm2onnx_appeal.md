@@ -17,7 +17,7 @@ policy’s `AppealRight` points to `appealingPolicyTSC`, the committee’s revie
 The model lists contributors, maintainers, and TSC members as eligible
 appellants at both stages. Both reviews use `ConsensusPolicy`.
 
-## Worked decision
+## Example outcome
 
 Suppose a contributor opens an appeal issue. For this simulation, the caller
 selects each review policy and evaluates it after the ballots have been cast.

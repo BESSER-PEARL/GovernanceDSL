@@ -1,7 +1,7 @@
 # GovernanceDSL policy cookbook
 
-Each recipe links to a real governance rule, a runnable GovernanceDSL policy,
-and a worked decision.
+Each recipe includes a real governance rule, a runnable GovernanceDSL policy,
+and an example outcome.
 
 - [Require two maintainer approvals before merging a pull request](besser_merge_approval.md) — BESSER’s approval threshold during the first 14 days of review.
 - [Require code review and owner approval before merging](kubernetes_pr_review_approval.md) — Kubernetes’s review and approval stages, followed by a check for merge labels.

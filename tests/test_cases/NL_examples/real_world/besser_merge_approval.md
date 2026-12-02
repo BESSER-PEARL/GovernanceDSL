@@ -16,7 +16,7 @@ The later one-approval exception and the maintainer veto are outside this model.
 - `MinParticipants: 2` requires two distinct voters. `ratio: 1.0` requires approval from every vote counted in the decision.
 - `Deadline reviewDeadline: 14 days` sets the deadline 14 days after voting opens. In this example, voting opens when the pull request opens.
 
-## Worked decision
+## Example outcome
 
 Assume Alice and Bob are the only eligible maintainers for this sample vote.
 

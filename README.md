@@ -1,15 +1,95 @@
 # A DSL to define and enforce governance policies
 
-This repository contains the definition of a domain-specific language (DSL) for governance policies (the engine for the enforcement of the policies is available [here](https://github.com/BESSER-PEARL/GovernanceDecisionEngine)).
-We provide details below for the contents of this repository.
-The DSL provides a form-based editor, available [here](https://besser-pearl.github.io/GovernanceDSL/).
+GovernanceDSL is a domain-specific language and Python parser for defining who
+can take part in governance decisions and what it takes for a proposal to pass.
+
+## Require maintainer approval before merging a pull request
+
+BESSER requires two maintainer approvals to merge a pull request. Once the PR
+has been open for more than 14 days, one approval is enough. A maintainer’s
+objection blocks the merge. This example models the two-approval threshold
+during the initial review window. [BESSER pull request governance](https://github.com/BESSER-PEARL/BESSER/blob/master/GOVERNANCE.md#3-pull-request-governance)
+
+```text
+Scopes:
+    Projects:
+        besserProject from GitHub: BESSER-PEARL/BESSER {
+            Activities: codeReview {
+                Tasks: mergePullRequest: Pull request { Action: merge }
+            }
+        }
+Participants:
+    Roles: maintainers
+MajorityPolicy mergeApproval {
+    Scope: mergePullRequest
+    DecisionType as BooleanDecision
+    Participant list: maintainers
+    Conditions:
+        Deadline reviewDeadline: 14 days
+        MinParticipants: 2
+    Parameters:
+        ratio: 1.0
+}
+```
+
+**Worked decision.** Suppose Alice and Bob are the two eligible maintainers for a sample vote.
+Alice approves on day 2 and the decision stays pending. Bob approves on day 3
+and the engine accepts the merge proposal. In this example, voting opens when the
+pull request opens. The engine measures the deadline from the start of voting.
+[Governance Decision Engine](https://github.com/BESSER-PEARL/GovernanceDecisionEngine)
+
+[**Try the editor**](https://besser-pearl.github.io/GovernanceDSL/)
+
+### Parse this policy in Python
+
+In a virtual environment, install the published parser.
+
+```bash
+python -m pip install governancedsl==0.1.2
+```
+
+Save the policy above as `besser_merge_approval.gov` and the script below as
+`parse_policy.py` in the same directory.
+
+```python
+from pathlib import Path
+
+from antlr4 import CommonTokenStream, InputStream, ParseTreeWalker
+from antlr4.error.ErrorListener import ErrorListener
+from governancedsl.grammar import PolicyCreationListener, govdslLexer, govdslParser
+
+
+class RaiseOnSyntaxError(ErrorListener):
+    def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
+        raise ValueError(f"{line}:{column}: {msg}")
+
+
+source = Path("besser_merge_approval.gov").read_text(encoding="utf-8")
+lexer = govdslLexer(InputStream(source))
+parser = govdslParser(CommonTokenStream(lexer))
+for recognizer in (lexer, parser):
+    recognizer.removeErrorListeners()
+    recognizer.addErrorListener(RaiseOnSyntaxError())
+
+listener = PolicyCreationListener()
+ParseTreeWalker().walk(listener, parser.governance())
+for policy in listener.get_policies():
+    print(f"{policy.name} ({type(policy).__name__})")
+```
+
+Run `python parse_policy.py` from that directory. The parser prints the policy
+name and type.
+
+```text
+mergeApproval (MajorityPolicy)
+```
 
 ## Contents
 
 The repository structure is divided in five folders:
-* `governancedsl/grammar/`: This folder contains the definition of the grammar, or concrete syntax, of our DSL. We used [ANTLR](https://www.antlr.org/) to define our concrete syntax, see [`govdsl.g4`](grammar/govdsl.g4) for the implementation.
-* `governancedsl/metamodel/`: This folder contains the metamodel of the abstract syntax of our DSL:
-    - [`metamodel.py`](metamodel/governance.py): The implementation of the abstract syntax metamodel as Python classes.
+* `grammar/`: This folder contains the definition of the grammar, or concrete syntax, of our DSL. We used [ANTLR](https://www.antlr.org/) to define our concrete syntax, see [`govdsl.g4`](grammar/govdsl.g4) for the implementation.
+* `metamodel/`: This folder contains the metamodel of the abstract syntax of our DSL:
+    - [`governance.py`](metamodel/governance.py): The implementation of the abstract syntax metamodel as Python classes.
     - [ocl_constraints.ocl](metamodel/ocl_constraints.ocl): Set of OCL constraints applied to the metamodel (OCL constraints are also included in the BESSER diagrams).
     - Since the metamodel has been created using the [BESSER Web Modeling Editor](https://editor.besser-pearl.org/) we provide several files under `metamodel/besser_models/` folder:
         - `.json` files: The JSON representation that can be used to open the metamodel in the editor.
@@ -21,7 +101,7 @@ The repository structure is divided in five folders:
     - The form-based editor is available [here](https://besser-pearl.github.io/GovernanceDSL/).
 * `tests/`: This folder contains the tests. There are three subfolders inside the `test_cases/` for the examples:
     - `invalid_examples/`: Here we define with our DSL different invalid policies (e.g., the required number of votes is negative).
-    - `NL_examples`: Here we define the examples in natural language, which can come from existing repositories (`NL_examples/real-world/` folder) or created from us (`NL_examples/artifical/`).
+    - `NL_examples`: Natural-language examples from [existing repositories](tests/test_cases/NL_examples/real_world/) and [artificial examples](tests/test_cases/NL_examples/artificial/).
     - `valid_examples`: Here we define with our DSL different valid policies, which can also come from `NL_examples/`.
 
 

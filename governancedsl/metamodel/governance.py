@@ -271,7 +271,7 @@ class Human(Individual):
         self.__profile = profile
 
 class Agent(Individual):
-    def __init__(self, name: str, vote_value: float = 1.0, confidence: float = 1.0, autonomy_level: float = 1.0, explainability: float = 1.0, roles: set[Role] = None):
+    def __init__(self, name: str, vote_value: float = 1.0, confidence: float = 1.0, autonomy_level: float = 0.0, explainability: float = 0.0, roles: set[Role] = None):
         super().__init__(name, vote_value, roles)
         self.confidence = confidence
         self.autonomy_level = autonomy_level

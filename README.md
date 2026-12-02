@@ -91,6 +91,25 @@ to showcase how open-source software (OSS) governance policies can be expressed
 in our DSL. Each recipe includes the source rule, a runnable policy file,
 and an example outcome.
 
+## Language reference
+
+A policy file declares `Scopes`, `Participants`, and one or more policies.
+Each top-level policy names the scope it applies to. Individual rules specify
+who participates, how the decision is made, and what form it takes.
+
+| What to express | How to write it |
+| --- | --- |
+| Where the policy applies | Define projects, activities, or tasks under `Scopes`, then select one with `Scope: mergePullRequest`. Projects can refer to GitHub or GitLab repositories. |
+| Who participates | Declare `Roles` and `Individuals`, and use `(Agent)` to identify an agent. `Participant list: maintainers` selects a role for the policy. `vote value: 1.5` sets a vote weight. |
+| What the decision returns | Use `DecisionType as BooleanDecision` for a yes/no decision, `StringList` for named choices, or `ElementList` for choices among declared individuals. |
+| How a proposal passes | Choose a voting, majority, absolute majority, consensus, lazy consensus, or leader-driven policy. Under `Parameters`, `ratio: 0.6` sets the threshold ratio for a voting rule. |
+| What conditions apply | Use conditions such as `Deadline reviewDeadline: 14 days`, `MinParticipants: 2`, `VetoRight`, or `LabelCondition pre: lgtm, approved`. |
+| How to appeal | `AppealRight: { Appealers: Contributors Policy: appealingPolicy }` declares who can appeal and which policy reviews the appeal. |
+| How to combine stages | Use `ComposedPolicy` to group phases. Set `Execution: sequential` or `Execution: parallel`, and use `RequireAll: true` to require every phase to pass. |
+
+For the full syntax and data model, see the [ANTLR grammar](governancedsl/grammar/govdsl.g4)
+and the [Python metamodel](governancedsl/metamodel/governance.py).
+
 ## Contents
 
 The repository structure is divided in five folders:

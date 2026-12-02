@@ -1,0 +1,43 @@
+Scopes:
+    Projects:
+        kubernetesProject from GitHub: kubernetes/kubernetes {
+            Activities: codeReview {
+                Tasks: mergePullRequest: Pull request { Action: merge }
+            }
+        }
+Participants:
+    Roles: Reviewers, Approvers
+    Individuals: Author, (Agent) k8s-ci-robot
+ComposedPolicy kubernetesMerge {
+    Scope: mergePullRequest
+    Order:
+        Execution: sequential
+        RequireAll: true
+        CarryOver: false
+    Phases {
+        MajorityPolicy reviewChanges {
+            DecisionType as BooleanDecision
+            Participant list: Reviewers
+            Conditions:
+                ParticipantExclusion: Author
+                LabelCondition post: lgtm
+            Parameters:
+                ratio: 0.0
+        }
+        MajorityPolicy approveChanges {
+            DecisionType as BooleanDecision
+            Participant list: Approvers
+            Conditions:
+                LabelCondition post: approved
+            Parameters:
+                ratio: 1.0
+        }
+        LeaderDrivenPolicy mergeChanges {
+            DecisionType as BooleanDecision
+            Participant list: k8s-ci-robot
+            Conditions:
+                LabelCondition pre: lgtm, approved
+                LabelCondition pre not: do-not-merge/hold, needs-rebase
+        }
+    }
+}

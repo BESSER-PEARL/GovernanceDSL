@@ -1,0 +1,19 @@
+Scopes:
+    Projects:
+        besserProject from GitHub: BESSER-PEARL/BESSER {
+            Activities: codeReview {
+                Tasks: mergePullRequest: Pull request { Action: merge }
+            }
+        }
+Participants:
+    Roles: maintainers
+MajorityPolicy mergeApproval {
+    Scope: mergePullRequest
+    DecisionType as BooleanDecision
+    Participant list: maintainers
+    Conditions:
+        Deadline reviewDeadline: 14 days
+        MinParticipants: 2
+    Parameters:
+        ratio: 1.0
+}

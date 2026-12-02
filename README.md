@@ -48,8 +48,8 @@ In a virtual environment, install the published parser.
 python -m pip install governancedsl==0.1.2
 ```
 
-Save the policy above as `besser_merge_approval.gov` and the script below as
-`parse_policy.py` in the same directory.
+Download [`besser_merge_approval.gov`](tests/test_cases/valid_examples/real_world/besser_merge_approval.gov)
+and save the script below as `parse_policy.py` in the same directory.
 
 ```python
 from pathlib import Path
@@ -84,14 +84,17 @@ name and type.
 mergeApproval (MajorityPolicy)
 ```
 
+Browse the [policy cookbook](tests/test_cases/NL_examples/real_world/README.md)
+for the source rule, downloadable policy, and worked decision.
+
 ## Contents
 
 The repository structure is divided in five folders:
-* `grammar/`: This folder contains the definition of the grammar, or concrete syntax, of our DSL. We used [ANTLR](https://www.antlr.org/) to define our concrete syntax, see [`govdsl.g4`](grammar/govdsl.g4) for the implementation.
-* `metamodel/`: This folder contains the metamodel of the abstract syntax of our DSL:
-    - [`governance.py`](metamodel/governance.py): The implementation of the abstract syntax metamodel as Python classes.
-    - [ocl_constraints.ocl](metamodel/ocl_constraints.ocl): Set of OCL constraints applied to the metamodel (OCL constraints are also included in the BESSER diagrams).
-    - Since the metamodel has been created using the [BESSER Web Modeling Editor](https://editor.besser-pearl.org/) we provide several files under `metamodel/besser_models/` folder:
+* `governancedsl/grammar/`: This folder contains the definition of the grammar, or concrete syntax, of our DSL. We used [ANTLR](https://www.antlr.org/) to define our concrete syntax, see [`govdsl.g4`](governancedsl/grammar/govdsl.g4) for the implementation.
+* `governancedsl/metamodel/`: This folder contains the metamodel of the abstract syntax of our DSL:
+    - [`governance.py`](governancedsl/metamodel/governance.py): The implementation of the abstract syntax metamodel as Python classes.
+    - [ocl_constraints.ocl](governancedsl/metamodel/ocl_constraints.ocl): Set of OCL constraints applied to the metamodel (OCL constraints are also included in the BESSER diagrams).
+    - Since the metamodel has been created using the [BESSER Web Modeling Editor](https://editor.besser-pearl.org/) we provide several files under `governancedsl/metamodel/besser_models/` folder:
         - `.json` files: The JSON representation that can be used to open the metamodel in the editor.
         - `.svg` and `.png` files: The SVG and PNG representation for visual purposes.
         - `.drawio.png` files: We also provide the metamodel embedded in a PNG file that can be opened in the [draw.io](https://app.diagrams.net/?src=about) editor.

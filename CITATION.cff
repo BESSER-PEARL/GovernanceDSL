@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use GovernanceDSL in your research, please cite the paper below.
+title: GovernanceDSL
+type: software
+authors:
+  - name: BESSER-PEARL
+repository-code: https://github.com/BESSER-PEARL/GovernanceDSL
+license: MIT
+preferred-citation:
+  type: article
+  title: A Framework for Defining and Enforcing Governance Policies in Human-Agent Software Development
+  authors:
+    - given-names: Adem
+      family-names: Ait
+    - given-names: Gwendal
+      family-names: Jouneaux
+    - given-names: Javier Luis
+      family-names: Cánovas Izquierdo
+    - given-names: Jordi
+      family-names: Cabot
+  journal: ACM Transactions on Software Engineering and Methodology
+  year: 2026
+  doi: 10.1145/3844953

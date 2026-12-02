@@ -45,7 +45,7 @@ pull request opens. The engine measures the deadline from the start of voting.
 In a virtual environment, install the published parser.
 
 ```bash
-python -m pip install governancedsl==0.1.2
+python -m pip install governancedsl==0.1.3
 ```
 
 Download [`besser_merge_approval.gov`](tests/test_cases/valid_examples/real_world/besser_merge_approval.gov)

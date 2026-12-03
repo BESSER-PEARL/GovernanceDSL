@@ -169,3 +169,9 @@ python -m unittest tests.test_policy_creation.testPolicyCreation.test_majority_p
 ```
 
 **Note:** Make sure you're in the project root directory when running the tests to ensure proper module imports.
+
+## Contributing
+
+For local setup, tests, and pull requests, see the [contribution guide](CONTRIBUTING.md).
+The [project governance](GOVERNANCE.md) and [Code of Conduct](CODE_OF_CONDUCT.md)
+explain how the project is run and how to participate.
